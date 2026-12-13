@@ -208,6 +208,11 @@ img,svg{display:block;max-width:100%}
   transition:border-color .16s ease,color .16s ease;
 }
 .route__link:hover{border-color:var(--ink);color:var(--accent)}
+.route__skill{
+  justify-self:end;
+  display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+}
 
 /* ===== 风格样本 ===== */
 .sampler{padding-bottom:clamp(56px,7vw,96px)}
@@ -566,7 +571,7 @@ img,svg{display:block;max-width:100%}
   .route__row{grid-template-columns:160px minmax(0,1fr) 120px}
   .route__where{grid-column:2;grid-row:2}
   .route__specs{grid-column:2;grid-row:1}
-  .route__link{grid-row:1 / span 2}
+  .route__link,.route__skill{grid-row:1 / span 2}
   .install__grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:820px){
@@ -584,8 +589,8 @@ img,svg{display:block;max-width:100%}
 }
 @media (max-width:640px){
   .route__row{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
-  .route__where,.route__specs,.route__link{grid-column:1;grid-row:auto}
-  .route__link{justify-self:start}
+  .route__where,.route__specs,.route__link,.route__skill{grid-column:1;grid-row:auto}
+  .route__link,.route__skill{justify-self:start}
   .chips{gap:6px}
   .chip{padding:0 12px;font-size:12.5px}
   .hero__actions .btn{flex:1 1 auto}
@@ -617,7 +622,7 @@ html{scroll-behavior:smooth}
     <a class="brand" href="#top" aria-label="界面设计技能包，回到顶部">
       <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__name">界面设计技能包</span>
-      <span class="brand__ver">v1.3.2</span>
+      <span class="brand__ver">v1.3.3</span>
     </a>
     <nav class="nav__links" aria-label="页面导航">
       <a class="nav__link" href="#routing"><span>路由</span></a>
@@ -625,7 +630,7 @@ html{scroll-behavior:smooth}
       <a class="nav__link" href="#evidence"><span>证据</span></a>
       <a class="nav__link" href="#install"><span>安装</span></a>
     </nav>
-    <a class="nav__link nav__link--ext" href="https://github.com/Transreal-eyes/interface-design-skills" target="_blank" rel="noreferrer">
+    <a class="nav__link nav__link--ext" href="https://github.com/Transreal-eyes/interface-design-sampler" target="_blank" rel="noreferrer">
       <span>GitHub</span><span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -645,7 +650,7 @@ html{scroll-behavior:smooth}
           <a class="btn btn--ghost" href="#install">安装技能</a>
         </div>
         <div class="hero__meta">
-          <span>v1.3.2</span><span>46 个 Markdown</span><span>43 份参考</span><span>100 篇论文</span>
+          <span>v1.3.3</span><span>46 个 Markdown</span><span>43 份参考</span><span>100 篇论文</span>
         </div>
       </div>
 
@@ -682,7 +687,7 @@ html{scroll-behavior:smooth}
           <div><dt>导航</dt><dd>顶部 / 侧栏</dd></div>
           <div><dt>缩放</dt><dd>200%</dd></div>
         </dl>
-        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/web-design/SKILL.md" target="_blank" rel="noreferrer">web-design →</a>
+        <span class="route__skill">web-design</span>
       </div>
 
       <div class="route__row">
@@ -693,7 +698,7 @@ html{scroll-behavior:smooth}
           <div><dt>正文</dt><dd>17pt 起</dd></div>
           <div><dt>导航</dt><dd>Tab bar</dd></div>
         </dl>
-        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/ios-app-design/SKILL.md" target="_blank" rel="noreferrer">ios-app-design →</a>
+        <span class="route__skill">ios-app-design</span>
       </div>
 
       <div class="route__row">
@@ -704,7 +709,7 @@ html{scroll-behavior:smooth}
           <div><dt>正文</dt><dd>16sp</dd></div>
           <div><dt>导航</dt><dd>Bar → rail</dd></div>
         </dl>
-        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/android-app-design/SKILL.md" target="_blank" rel="noreferrer">android-app-design →</a>
+        <span class="route__skill">android-app-design</span>
       </div>
     </div>
   </section>
@@ -848,12 +853,10 @@ Copy-Item ".\web-design", ".\ios-app-design", ".\android-app-design" ``
   <div class="wrap foot__grid">
     <div class="foot__brand">
       <span class="foot__name">界面设计技能包</span>
-      <span class="foot__meta">v1.3.2 · Sampler Edition · 2026-12-13</span>
+      <span class="foot__meta">v1.3.3 · Hosted Edition · 2026-12-13</span>
     </div>
     <div class="foot__links">
-      <a href="https://github.com/Transreal-eyes/interface-design-skills" target="_blank" rel="noreferrer">GitHub 仓库</a>
-      <a href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/QUALITY.md" target="_blank" rel="noreferrer">一致性记录</a>
-      <a href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/EVIDENCE.md" target="_blank" rel="noreferrer">论文综合</a>
+      <a href="https://github.com/Transreal-eyes/interface-design-sampler" target="_blank" rel="noreferrer">页面仓库</a>
       <a href="#top">回到顶部</a>
     </div>
   </div>
