@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>界面设计技能包 · 风格样本</title>
+<meta name="description" content="12 个命名视觉方向的可交互样本：每个方向带 token、字体、圆角与深度语言，用于在写第一行 CSS 之前选定方向。">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap">
+<style>
+/* ===== 基础 ===== */
+:root{
+  --paper:#F6F3EC;
+  --paper-2:#FBF9F3;
+  --ink:#16150F;
+  --muted:#5F5B50;
+  --rule:#D8D3C7;
+  --rule-strong:#B9B2A2;
+  --accent:#B23A25;
+  --accent-mark:#C8402A;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  --measure:62ch;
+  --pad:clamp(20px,4vw,40px);
+  --max:1240px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{
+  position:absolute;left:16px;top:-64px;z-index:100;
+  background:var(--ink);color:var(--paper);
+  padding:12px 18px;border-radius:2px;
+  transition:top .18s ease;
+}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+
+/* ===== 导航 ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.nav__inner{
+  display:flex;align-items:center;gap:28px;
+  min-height:64px;
+}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px}
+.brand__mark{
+  width:18px;height:18px;flex:none;
+  border:1.5px solid var(--ink);
+  background:linear-gradient(135deg,var(--ink) 0 50%,transparent 50% 100%);
+}
+.brand__name{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.01em}
+.brand__ver{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
+.nav__links{display:flex;align-items:center;gap:4px}
+.nav__link{
+  display:inline-flex;align-items:center;
+  min-height:44px;padding:0 12px;
+  font-size:14px;color:var(--muted);
+  transition:color .16s ease;
+}
+.nav__link:hover{color:var(--ink)}
+.nav__link--ext{font-family:var(--mono);font-size:12px;letter-spacing:.02em;border-left:1px solid var(--rule);margin-left:8px;padding-left:20px}
+.nav__link--ext span{color:var(--accent)}
+
+/* ===== 首屏 ===== */
+.hero{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(48px,6vw,80px)}
+.hero__grid{
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:clamp(32px,5vw,72px);
+  align-items:end;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(38px,5.2vw,72px);
+  line-height:1.05;
+  letter-spacing:-.022em;
+  text-wrap:balance;
+}
+.hero__line{display:block}
+.hero__line + .hero__line{margin-top:.06em}
+.hero__lede{
+  margin-top:28px;
+  max-width:38ch;
+  font-size:clamp(15px,1.25vw,17px);
+  line-height:1.75;
+  color:var(--muted);
+}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 22px;
+  border:1px solid var(--ink);border-radius:2px;
+  font-size:15px;font-weight:500;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.btn--solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn--solid:hover{background:transparent;color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  margin-top:30px;padding-top:16px;
+  border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+}
+.hero__meta span{white-space:nowrap}
+
+/* 色卡扇 */
+.fan{
+  display:flex;align-items:flex-end;gap:5px;
+  height:clamp(190px,22vw,268px);
+  padding-bottom:2px;
+}
+.fan__strip{
+  flex:1 1 0;min-width:0;
+  height:calc(100% - var(--lift,0px));
+  border:1px solid rgba(22,21,15,.16);
+  background:linear-gradient(180deg,var(--c1) 0 64%,var(--c2) 64% 100%);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:8px;
+  transition:transform .2s ease,height .2s ease;
+}
+.fan__strip span{
+  font-family:var(--mono);font-size:9.5px;
+  color:var(--label,var(--ink));
+  letter-spacing:.02em;
+  opacity:.72;
+}
+.fan__strip:nth-child(2){--lift:10px}
+.fan__strip:nth-child(3){--lift:20px}
+.fan__strip:nth-child(4){--lift:28px}
+.fan__strip:nth-child(5){--lift:22px}
+.fan__strip:nth-child(6){--lift:12px}
+.fan__strip:nth-child(7){--lift:4px}
+.fan__strip:nth-child(8){--lift:14px}
+.fan__strip:nth-child(9){--lift:24px}
+.fan__strip:nth-child(10){--lift:18px}
+.fan__strip:nth-child(11){--lift:8px}
+.fan__strip:nth-child(12){--lift:2px}
+.fan:hover .fan__strip{transform:translateY(4px)}
+.fan__strip:hover{transform:translateY(-10px)!important;height:100%}
+
+/* ===== 通用节 ===== */
+.section{padding-top:clamp(44px,4.6vw,62px);padding-bottom:clamp(44px,4.6vw,62px)}
+.section__head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-top:18px;border-top:1px solid var(--ink);
+}
+.section__head h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(26px,3.2vw,38px);
+  letter-spacing:-.015em;line-height:1.2;
+}
+.section__count{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:6px}
+.section__note{max-width:52ch;margin-top:14px;color:var(--muted);font-size:14.5px}
+
+/* ===== 路由 ===== */
+.route{margin-top:28px;border-bottom:1px solid var(--rule)}
+.route__row{
+  display:grid;
+  grid-template-columns:190px minmax(0,1.25fr) minmax(0,1.15fr) 130px;
+  gap:24px;align-items:center;
+  padding:26px 0;
+  border-top:1px solid var(--rule);
+}
+.route__row:first-child{border-top:0}
+.route__id{display:flex;align-items:baseline;gap:10px}
+.route__cn{font-family:var(--serif);font-size:22px;font-weight:600}
+.route__en{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.route__where{font-size:14px;color:var(--muted);max-width:30ch}
+.route__specs{display:flex;flex-wrap:wrap;gap:10px 22px}
+.route__specs div{display:flex;flex-direction:column;gap:2px;min-width:74px}
+.route__specs dt{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.route__specs dd{font-family:var(--mono);font-size:12.5px}
+.route__link{
+  justify-self:end;
+  display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--mono);font-size:12px;
+  border-bottom:1px solid var(--rule-strong);
+  transition:border-color .16s ease,color .16s ease;
+}
+.route__link:hover{border-color:var(--ink);color:var(--accent)}
+
+/* ===== 风格样本 ===== */
+.sampler{padding-bottom:clamp(56px,7vw,96px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 14px;
+  background:transparent;border:1px solid var(--rule);
+  border-radius:0;cursor:pointer;
+  font-size:13.5px;color:var(--ink);
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.chip:hover{border-color:var(--ink)}
+.chip__num{font-family:var(--mono);font-size:10.5px;color:var(--muted);transition:color .16s ease}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] .chip__num{color:rgba(246,243,236,.62)}
+.chip--custom{border-style:dashed;color:var(--muted)}
+.chip--custom[aria-expanded="true"]{border-color:var(--ink);color:var(--ink);background:var(--paper-2)}
+.custom{
+  margin-top:14px;padding:20px 22px;
+  border:1px solid var(--rule);background:var(--paper-2);
+  max-width:76ch;
+}
+.custom[hidden]{display:none}
+.custom p{font-size:13.5px;color:var(--muted)}
+.custom p + p{margin-top:8px}
+.custom strong{color:var(--ink);font-weight:500}
+
+/* 样本卡外壳 */
+.specimen{
+  margin-top:22px;
+  border:1px solid var(--ink);
+  background:var(--paper-2);
+}
+.specimen__bar{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:16px;align-items:center;
+  padding:12px 20px;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+}
+.specimen__index{color:var(--accent);font-size:12px}
+.specimen__name{display:flex;align-items:baseline;gap:10px;min-width:0}
+.specimen__cn{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.specimen__en{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specimen__spec{white-space:nowrap}
+
+/* 样本画布：所有主题 token 都在这里换 */
+.specimen{--s-ground:#F6F3EC;--s-surface:#FFFDF8;--s-ink:#16150F;--s-muted:#5F5B50;--s-accent:#16150F;--s-on-accent:#F6F3EC;--s-border:#D8D3C7;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--sans);--s-shadow:none;--s-cover:#E4DFD2;--s-second:#8C6A3F}
+.specimen__canvas{
+  padding:clamp(20px,4vw,46px);
+  background:var(--s-ground);
+  color:var(--s-ink);
+  transition:background-color .22s ease,color .22s ease;
+}
+.demo{
+  max-width:940px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(24px,4vw,48px);
+  align-items:start;
+  color:var(--s-ink);
+  font-family:var(--sans);
+}
+.demo__lead h3{
+  font-family:var(--s-display);
+  font-size:clamp(28px,3.4vw,44px);
+  line-height:1.12;
+  letter-spacing:-.01em;
+  font-weight:600;
+  color:var(--s-ink);
+  text-wrap:balance;
+}
+.demo__lead p{
+  margin-top:14px;
+  font-size:14.5px;line-height:1.75;
+  color:var(--s-muted);
+  max-width:36ch;
+}
+.demo__form{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.demo__form label{display:block}
+.demo__input{
+  flex:1 1 170px;min-width:0;height:46px;
+  padding:0 14px;
+  background:var(--s-surface);
+  color:var(--s-ink);
+  border:1px solid var(--s-border);
+  border-radius:var(--s-radius-sm);
+  font-family:var(--sans);font-size:14px;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+.demo__input::placeholder{color:var(--s-muted);opacity:.72}
+.demo__input:hover{border-color:var(--s-muted)}
+.demo__btn{
+  height:46px;padding:0 20px;
+  background:var(--s-accent);color:var(--s-on-accent);
+  border:1px solid var(--s-accent);
+  border-radius:var(--s-radius-sm);
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  cursor:pointer;
+  transition:transform .14s ease,filter .14s ease,background-color .16s ease,color .16s ease;
+}
+.demo__btn:hover{filter:brightness(.94)}
+.demo__btn:active{transform:translateY(1px)}
+.demo__meta{
+  display:flex;flex-wrap:wrap;gap:8px 16px;
+  margin-top:22px;padding-top:14px;
+  border-top:1px solid var(--s-border);
+  font-size:12px;color:var(--s-muted);
+}
+.demo__list{border-top:1px solid var(--s-border);margin-top:2px}
+.demo__item{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;
+  gap:12px;align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--s-border);
+}
+.demo__cover{
+  width:38px;height:50px;
+  background:var(--s-cover);
+  border:1px solid var(--s-border);
+  border-radius:var(--s-radius-sm);
+  background-image:linear-gradient(180deg,rgba(22,21,15,.18) 0 3px,transparent 3px 100%);
+}
+.demo__book{display:flex;flex-direction:column;gap:2px;min-width:0}
+.demo__title{font-size:14px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo__author{font-size:11.5px;color:var(--s-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo__price{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 样本卡脚 */
+.specimen__foot{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:12px 20px;
+  border-top:1px solid var(--rule);
+  background:var(--paper-2);
+}
+.swatches{display:flex;gap:6px;flex:none}
+.swatch{width:16px;height:16px;border:1px solid rgba(22,21,15,.14)}
+.specimen__note{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;line-height:1.6}
+
+/* 01 黑白简约 */
+.specimen[data-style="mono"]{--s-ground:#F6F3EC;--s-surface:#FFFDF8;--s-ink:#16150F;--s-muted:#5F5B50;--s-accent:#16150F;--s-on-accent:#F6F3EC;--s-border:#D8D3C7;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--sans);--s-cover:#E2DCCC}
+.specimen[data-style="mono"] .demo__lead h3{font-weight:600;letter-spacing:-.02em}
+.specimen[data-style="mono"] .demo__list{border-top-width:1.5px;border-top-color:var(--s-ink)}
+
+/* 02 瑞士网格 */
+.specimen[data-style="swiss"]{--s-ground:#FFFFFF;--s-surface:#FFFFFF;--s-ink:#101010;--s-muted:#5A5A5A;--s-accent:#E2231A;--s-on-accent:#FFFFFF;--s-border:#DADADA;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--sans);--s-cover:#EDEDED}
+.specimen[data-style="swiss"] .demo{padding-top:18px;border-top:6px solid var(--s-accent)}
+.specimen[data-style="swiss"] .demo__lead h3{font-size:clamp(32px,4.4vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.specimen[data-style="swiss"] .demo__btn{background:var(--s-ink);border-color:var(--s-ink);border-radius:0}
+.specimen[data-style="swiss"] .demo__item{border-bottom-color:#101010}
+.specimen[data-style="swiss"] .demo__price{font-weight:700}
+
+/* 03 编辑杂志 */
+.specimen[data-style="editorial"]{--s-ground:#FAF6EC;--s-surface:#FFFDF6;--s-ink:#1B1813;--s-muted:#6A6154;--s-accent:#7A2E22;--s-on-accent:#FBF3E4;--s-border:#CFC5AE;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--serif);--s-cover:#E7DDC6}
+.specimen[data-style="editorial"] .demo__lead h3{font-size:clamp(34px,4.6vw,58px);font-weight:600;line-height:1.06}
+.specimen[data-style="editorial"] .demo__lead p::first-letter{font-family:var(--serif);font-size:2.7em;line-height:.82;float:left;margin:.12em .14em 0 0;color:var(--s-accent)}
+.specimen[data-style="editorial"] .demo__btn{background:transparent;color:var(--s-accent);border-color:var(--s-accent);border-radius:0}
+.specimen[data-style="editorial"] .demo__item{padding:15px 0}
+.specimen[data-style="editorial"] .demo__title{font-family:var(--serif);font-size:15.5px}
+
+/* 04 静奢质感 */
+.specimen[data-style="luxury"]{--s-ground:#F1EBDF;--s-surface:#F8F4EA;--s-ink:#221F19;--s-muted:#6B6252;--s-accent:#7C5C33;--s-on-accent:#F8F4EA;--s-border:#D6CBB6;--s-radius:2px;--s-radius-sm:2px;--s-display:var(--serif);--s-cover:#E5DAC4}
+.specimen[data-style="luxury"] .demo__lead h3{font-weight:500;letter-spacing:.02em;font-size:clamp(30px,4vw,50px)}
+.specimen[data-style="luxury"] .demo__lead p{letter-spacing:.02em}
+.specimen[data-style="luxury"] .demo__btn{background:transparent;color:var(--s-accent);border-color:var(--s-accent);letter-spacing:.08em}
+.specimen[data-style="luxury"] .demo__input{border-color:#C9BCA2;background:transparent}
+.specimen[data-style="luxury"] .demo__meta{letter-spacing:.06em}
+
+/* 05 单品牌色 */
+.specimen[data-style="brand"]{--s-ground:#FFFFFF;--s-surface:#F7F7F5;--s-ink:#14161A;--s-muted:#5E636B;--s-accent:#2447E8;--s-on-accent:#FFFFFF;--s-border:#E2E3E6;--s-radius:12px;--s-radius-sm:8px;--s-display:var(--sans);--s-cover:#EDEFF4;--s-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -8px rgba(16,24,40,.14)}
+.specimen[data-style="brand"] .demo{background:var(--s-surface);border:1px solid var(--s-border);border-radius:var(--s-radius);padding:clamp(20px,3vw,32px);box-shadow:var(--s-shadow)}
+.specimen[data-style="brand"] .demo__lead h3{font-weight:600;letter-spacing:-.02em}
+.specimen[data-style="brand"] .demo__item:last-child{border-bottom:0}
+
+/* 06 语义多彩 */
+.specimen[data-style="semantic"]{--s-ground:#FFFFFF;--s-surface:#F6F4FF;--s-ink:#191627;--s-muted:#5F5A75;--s-accent:#5B3DF5;--s-on-accent:#FFFFFF;--s-border:#E4E0F2;--s-radius:16px;--s-radius-sm:10px;--s-display:var(--sans);--s-cover:#EAE5FF;--s-second:#0E7A4A}
+.specimen[data-style="semantic"] .demo{background:var(--s-surface);border:1px solid var(--s-border);border-radius:var(--s-radius);padding:clamp(20px,3vw,32px)}
+.specimen[data-style="semantic"] .demo__lead h3{font-weight:700;letter-spacing:-.02em}
+.specimen[data-style="semantic"] .demo__meta span{display:inline-flex;align-items:center;gap:6px}
+.specimen[data-style="semantic"] .demo__meta span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s-second)}
+.specimen[data-style="semantic"] .demo__meta span:nth-child(2)::before{background:#B4690E}
+.specimen[data-style="semantic"] .demo__btn{border-radius:999px}
+
+/* 07 糖果多巴胺 */
+.specimen[data-style="dopamine"]{--s-ground:#FFF1B8;--s-surface:#FFE07A;--s-ink:#16130C;--s-muted:#4F4630;--s-accent:#FF3D7F;--s-on-accent:#16130C;--s-border:#16130C;--s-radius:18px;--s-radius-sm:12px;--s-display:var(--sans);--s-cover:#FFB3D0;--s-second:#2F5BFF}
+.specimen[data-style="dopamine"] .demo{background:var(--s-surface);border:2px solid var(--s-ink);border-radius:var(--s-radius);padding:clamp(20px,3vw,32px);box-shadow:6px 6px 0 rgba(22,19,12,.18)}
+.specimen[data-style="dopamine"] .demo__lead h3{font-weight:700;letter-spacing:-.03em}
+.specimen[data-style="dopamine"] .demo__meta span:first-child{transform:rotate(-2deg);background:var(--s-second);color:#fff;padding:4px 9px;border-radius:6px;font-weight:500}
+.specimen[data-style="dopamine"] .demo__item{border-bottom-color:rgba(22,19,12,.28)}
+.specimen[data-style="dopamine"] .demo__price{font-weight:700}
+
+/* 08 新粗野 */
+.specimen[data-style="brutal"]{--s-ground:#FFFDF3;--s-surface:#FFFFFF;--s-ink:#0A0A0A;--s-muted:#4A4A4A;--s-accent:#FF5C2B;--s-on-accent:#0A0A0A;--s-border:#0A0A0A;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--sans);--s-cover:#C6F24E;--s-second:#2F5BFF}
+.specimen[data-style="brutal"] .demo{border:3px solid var(--s-ink);padding:clamp(18px,3vw,30px);box-shadow:8px 8px 0 var(--s-ink);background:var(--s-surface)}
+.specimen[data-style="brutal"] .demo__lead h3{font-weight:700;letter-spacing:-.03em;text-transform:none}
+.specimen[data-style="brutal"] .demo__input{border:2px solid var(--s-ink)}
+.specimen[data-style="brutal"] .demo__btn{border:2px solid var(--s-ink);box-shadow:4px 4px 0 var(--s-ink);font-weight:700}
+.specimen[data-style="brutal"] .demo__btn:hover{filter:none;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--s-ink)}
+.specimen[data-style="brutal"] .demo__btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--s-ink)}
+.specimen[data-style="brutal"] .demo__item{border-bottom:2px solid var(--s-ink)}
+.specimen[data-style="brutal"] .demo__cover{border:2px solid var(--s-ink)}
+
+/* 09 便当格 */
+.specimen[data-style="bento"]{--s-ground:#EFEEEA;--s-surface:#FFFFFF;--s-ink:#16181C;--s-muted:#5C6067;--s-accent:#1F6FEB;--s-on-accent:#FFFFFF;--s-border:#DCDBD6;--s-radius:16px;--s-radius-sm:10px;--s-display:var(--sans);--s-cover:#E8E9EC}
+.specimen[data-style="bento"] .specimen__canvas{background:var(--s-ground)}
+.specimen[data-style="bento"] .demo{gap:12px}
+.specimen[data-style="bento"] .demo__lead,
+.specimen[data-style="bento"] .demo__list{
+  background:var(--s-surface);border:1px solid var(--s-border);border-radius:var(--s-radius);
+  padding:clamp(18px,2.4vw,26px);
+}
+.specimen[data-style="bento"] .demo__list{border-top:1px solid var(--s-border);margin-top:0}
+.specimen[data-style="bento"] .demo__lead h3{font-weight:600;letter-spacing:-.025em}
+.specimen[data-style="bento"] .demo__btn{border-radius:999px;font-weight:500}
+.specimen[data-style="bento"] .demo__item:last-child{border-bottom:0;padding-bottom:0}
+.specimen[data-style="bento"] .demo__item:first-child{padding-top:0}
+
+/* 10 玻璃拟态 */
+.specimen[data-style="glass"]{--s-ground:#10203A;--s-surface:rgba(255,255,255,.14);--s-ink:#F4F7FB;--s-muted:#C3CEDD;--s-accent:#9BE8FF;--s-on-accent:#06202B;--s-border:rgba(255,255,255,.28);--s-radius:20px;--s-radius-sm:12px;--s-display:var(--sans);--s-cover:rgba(255,255,255,.18)}
+.specimen[data-style="glass"] .specimen__canvas{
+  background:
+    radial-gradient(120% 90% at 12% 8%,#2B5CA8 0 38%,transparent 62%),
+    radial-gradient(90% 80% at 88% 92%,#6B3FA0 0 40%,transparent 64%),
+    #0E1B31;
+}
+.specimen[data-style="glass"] .demo{
+  background:var(--s-surface);
+  border:1px solid var(--s-border);
+  border-radius:var(--s-radius);
+  padding:clamp(20px,3vw,34px);
+  -webkit-backdrop-filter:blur(18px) saturate(120%);
+  backdrop-filter:blur(18px) saturate(120%);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 24px 60px -24px rgba(0,0,0,.5);
+}
+.specimen[data-style="glass"] .demo__lead h3{font-weight:500;letter-spacing:-.01em}
+.specimen[data-style="glass"] .demo__input{background:rgba(255,255,255,.10);color:var(--s-ink)}
+.specimen[data-style="glass"] .demo__input::placeholder{color:#DCE6F2;opacity:.8}
+.specimen[data-style="glass"] .demo__btn{border-color:var(--s-accent);font-weight:600}
+
+/* 11 暗色仪表盘 */
+.specimen[data-style="dark"]{--s-ground:#0B0C0E;--s-surface:#141619;--s-ink:#ECEDEA;--s-muted:#A0A4A8;--s-accent:#6EE7A8;--s-on-accent:#062015;--s-border:#2A2D31;--s-radius:6px;--s-radius-sm:4px;--s-display:var(--sans);--s-cover:#1D2124;--s-second:#8AB4FF}
+.specimen[data-style="dark"] .specimen__canvas{
+  background-color:var(--s-ground);
+  background-image:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(180deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+.specimen[data-style="dark"] .demo{gap:clamp(20px,3vw,36px)}
+.specimen[data-style="dark"] .demo__lead h3{font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:clamp(24px,3vw,34px)}
+.specimen[data-style="dark"] .demo__lead p{color:var(--s-muted)}
+.specimen[data-style="dark"] .demo__input{background:#101214;border-color:#34383D;font-family:var(--mono);font-size:13px}
+.specimen[data-style="dark"] .demo__btn{border-color:var(--s-accent);font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.specimen[data-style="dark"] .demo__list{border-top-color:#34383D}
+.specimen[data-style="dark"] .demo__item{border-bottom-color:#24282C}
+.specimen[data-style="dark"] .demo__title{font-weight:400}
+.specimen[data-style="dark"] .demo__price{color:var(--s-accent)}
+
+/* 12 复古印刷 */
+.specimen[data-style="riso"]{--s-ground:#F4EAD6;--s-surface:#FBF3E3;--s-ink:#241F18;--s-muted:#6A5C48;--s-accent:#C13E22;--s-on-accent:#FBF3E3;--s-border:#D8C7A8;--s-radius:0px;--s-radius-sm:0px;--s-display:var(--serif);--s-cover:#EAD9BC;--s-second:#2C5F8A}
+.specimen[data-style="riso"] .demo__lead h3{font-weight:700;letter-spacing:-.01em;text-shadow:3px 3px 0 #2C5F8A}
+.specimen[data-style="riso"] .demo__cover{
+  background-color:#EAD9BC;
+  background-image:radial-gradient(var(--s-second) 1px,transparent 1.2px);
+  background-size:5px 5px;
+  opacity:.9;
+}
+.specimen[data-style="riso"] .demo__btn{border-color:var(--s-ink);box-shadow:3px 3px 0 var(--s-second)}
+.specimen[data-style="riso"] .demo__btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--s-second)}
+.specimen[data-style="riso"] .demo__price{color:var(--s-second);font-weight:700}
+
+/* ===== 证据 ===== */
+.evidence{margin-top:28px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;background:var(--rule);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.stat{background:var(--paper);padding:22px 20px}
+.stat__n{display:block;font-family:var(--serif);font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:600}
+.stat__n small{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+.stat__label{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.evidence__table{margin-top:26px}
+.evidence__row{
+  display:grid;grid-template-columns:120px minmax(0,1fr) 120px;
+  gap:20px;align-items:baseline;
+  padding:16px 0;border-bottom:1px solid var(--rule);
+}
+.evidence__row:first-child{border-top:1px solid var(--rule)}
+.evidence__key{font-size:13px;color:var(--muted)}
+.evidence__val{font-size:15px;line-height:1.6}
+.evidence__val strong{font-weight:500}
+.evidence__cite{font-family:var(--mono);font-size:11px;color:var(--muted);justify-self:end;white-space:nowrap}
+.evidence__foot{margin-top:14px;font-size:12.5px;color:var(--muted);max-width:70ch}
+
+/* ===== 安装 ===== */
+.install__grid{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(28px,5vw,64px);
+  margin-top:30px;align-items:start;
+}
+.steps{counter-reset:step}
+.step{
+  display:grid;grid-template-columns:34px minmax(0,1fr);
+  gap:14px;padding:18px 0;border-top:1px solid var(--rule);
+}
+.step:last-child{border-bottom:1px solid var(--rule)}
+.step__n{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:4px}
+.step h3{font-size:15px;font-weight:500;line-height:1.5}
+.step p{margin-top:4px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.code{
+  border:1px solid var(--ink);
+  background:var(--ink);color:#EFECE3;
+}
+.code__bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.16);
+  font-family:var(--mono);font-size:11px;color:rgba(239,236,227,.66);
+}
+.copy{
+  min-height:36px;padding:0 12px;
+  background:transparent;border:1px solid rgba(255,255,255,.3);
+  color:#EFECE3;font-family:var(--mono);font-size:11px;
+  cursor:pointer;
+  transition:background-color .16s ease,color .16s ease;
+}
+.copy:hover{background:rgba(255,255,255,.1)}
+.copy[data-state="done"]{background:#EFECE3;color:var(--ink);border-color:#EFECE3}
+.code pre{
+  margin:0;padding:18px 16px 22px;
+  overflow-x:auto;
+  font-family:var(--mono);font-size:12px;line-height:1.85;
+  color:#EFECE3;
+}
+.code pre .c{color:rgba(239,236,227,.5)}
+.install__note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ===== 页脚 ===== */
+.foot{border-top:1px solid var(--ink);padding:32px 0 48px}
+.foot__grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot__brand{display:flex;flex-direction:column;gap:6px}
+.foot__name{font-family:var(--serif);font-size:15px;font-weight:600}
+.foot__meta{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.foot__links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot__links a{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-size:13px;color:var(--muted);
+  border-bottom:1px solid transparent;
+  transition:color .16s ease,border-color .16s ease;
+}
+.foot__links a:hover{color:var(--ink);border-color:var(--rule-strong)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .fan{height:150px;max-width:560px}
+  .route__row{grid-template-columns:160px minmax(0,1fr) 120px}
+  .route__where{grid-column:2;grid-row:2}
+  .route__specs{grid-column:2;grid-row:1}
+  .route__link{grid-row:1 / span 2}
+  .install__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .nav__links{display:none}
+  .nav__link--ext{display:inline-flex;border-left:0;margin-left:0;padding-left:12px}
+  .demo{grid-template-columns:minmax(0,1fr)}
+  .demo__list{margin-top:6px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evidence__row{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .evidence__cite{grid-column:2;justify-self:start;padding-top:2px}
+  .specimen__bar{grid-template-columns:44px minmax(0,1fr);row-gap:4px}
+  .specimen__spec{grid-column:2;padding-bottom:2px}
+  .specimen__foot{flex-direction:column;align-items:flex-start;gap:10px}
+  .specimen__note{text-align:left}
+}
+@media (max-width:640px){
+  .route__row{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
+  .route__where,.route__specs,.route__link{grid-column:1;grid-row:auto}
+  .route__link{justify-self:start}
+  .chips{gap:6px}
+  .chip{padding:0 12px;font-size:12.5px}
+  .hero__actions .btn{flex:1 1 auto}
+  .stat{padding:18px 16px}
+  .foot__grid{flex-direction:column}
+}
+@media (max-width:360px){
+  .brand__ver{display:none}
+  .hero h1{font-size:32px}
+  .hero__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn{width:100%}
+}
+@media (hover:none){
+  .fan__strip:hover{transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .fan__strip,.fan:hover .fan__strip{transform:none!important}
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="界面设计技能包，回到顶部">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">界面设计技能包</span>
+      <span class="brand__ver">v1.3.2</span>
+    </a>
+    <nav class="nav__links" aria-label="页面导航">
+      <a class="nav__link" href="#routing"><span>路由</span></a>
+      <a class="nav__link" href="#styles"><span>风格样本</span></a>
+      <a class="nav__link" href="#evidence"><span>证据</span></a>
+      <a class="nav__link" href="#install"><span>安装</span></a>
+    </nav>
+    <a class="nav__link nav__link--ext" href="https://github.com/Transreal-eyes/interface-design-skills" target="_blank" rel="noreferrer">
+      <span>GitHub</span><span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero__grid">
+      <div>
+        <h1>
+          <span class="hero__line">先选风格，</span>
+          <span class="hero__line">再写第一行 CSS。</span>
+        </h1>
+        <p class="hero__lede">12 个命名方向，每个都带 token、适用边界和证据。选定一次，整站执行——不是每屏换一种心情。</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#styles">看 12 种风格</a>
+          <a class="btn btn--ghost" href="#install">安装技能</a>
+        </div>
+        <div class="hero__meta">
+          <span>v1.3.2</span><span>46 个 Markdown</span><span>43 份参考</span><span>100 篇论文</span>
+        </div>
+      </div>
+
+      <div class="fan" aria-hidden="true">
+        <span class="fan__strip" style="--c1:#16150F;--c2:#F6F3EC"><span>01</span></span>
+        <span class="fan__strip" style="--c1:#E2231A;--c2:#FFFFFF"><span>02</span></span>
+        <span class="fan__strip" style="--c1:#7A2E22;--c2:#FAF6EC"><span>03</span></span>
+        <span class="fan__strip" style="--c1:#7C5C33;--c2:#F1EBDF"><span>04</span></span>
+        <span class="fan__strip" style="--c1:#2447E8;--c2:#FFFFFF"><span>05</span></span>
+        <span class="fan__strip" style="--c1:#5B3DF5;--c2:#F6F4FF"><span>06</span></span>
+        <span class="fan__strip" style="--c1:#FF3D7F;--c2:#FFF1B8"><span>07</span></span>
+        <span class="fan__strip" style="--c1:#FF5C2B;--c2:#FFFDF3"><span>08</span></span>
+        <span class="fan__strip" style="--c1:#1F6FEB;--c2:#EFEEEA"><span>09</span></span>
+        <span class="fan__strip" style="--c1:#9BE8FF;--c2:#10203A;--label:#F4F7FB"><span>10</span></span>
+        <span class="fan__strip" style="--c1:#6EE7A8;--c2:#0B0C0E;--label:#ECEDEA"><span>11</span></span>
+        <span class="fan__strip" style="--c1:#C13E22;--c2:#F4EAD6"><span>12</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="routing">
+    <div class="section__head">
+      <h2>三套技能，按运行的地方分</h2>
+      <span class="section__count">Web / iOS / Android</span>
+    </div>
+    <p class="section__note">平台契约不同，合并成一个技能会让规则互相污染。选技能看界面最终跑在哪里，不看产品行业，也不看风格。</p>
+
+    <div class="route">
+      <div class="route__row">
+        <div class="route__id"><span class="route__cn">网页</span><span class="route__en">Web</span></div>
+        <p class="route__where"><span>官网、后台、PWA、移动 Web、文档站。</span></p>
+        <dl class="route__specs">
+          <div><dt>命中区</dt><dd>44px</dd></div>
+          <div><dt>导航</dt><dd>顶部 / 侧栏</dd></div>
+          <div><dt>缩放</dt><dd>200%</dd></div>
+        </dl>
+        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/web-design/SKILL.md" target="_blank" rel="noreferrer">web-design →</a>
+      </div>
+
+      <div class="route__row">
+        <div class="route__id"><span class="route__cn">iPhone / iPad</span><span class="route__en">iOS</span></div>
+        <p class="route__where"><span>SwiftUI / UIKit 原生应用，含 Liquid Glass 功能层。</span></p>
+        <dl class="route__specs">
+          <div><dt>命中区</dt><dd>44pt</dd></div>
+          <div><dt>正文</dt><dd>17pt 起</dd></div>
+          <div><dt>导航</dt><dd>Tab bar</dd></div>
+        </dl>
+        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/ios-app-design/SKILL.md" target="_blank" rel="noreferrer">ios-app-design →</a>
+      </div>
+
+      <div class="route__row">
+        <div class="route__id"><span class="route__cn">Android</span><span class="route__en">Android</span></div>
+        <p class="route__where"><span>Compose / View，Material 3、动态色与 edge-to-edge。</span></p>
+        <dl class="route__specs">
+          <div><dt>命中区</dt><dd>48dp</dd></div>
+          <div><dt>正文</dt><dd>16sp</dd></div>
+          <div><dt>导航</dt><dd>Bar → rail</dd></div>
+        </dl>
+        <a class="route__link" href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/android-app-design/SKILL.md" target="_blank" rel="noreferrer">android-app-design →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sampler wrap" id="styles">
+    <div class="section__head">
+      <h2>风格样本</h2>
+      <span class="section__count">12 + 自定义</span>
+    </div>
+    <p class="section__note">点一个方向，整块样本立刻换一套 token。样本内容固定，变量只有底色、墨色、强调色、字体、圆角、边框与深度——这样比较的才是风格，不是文案。选好后把编号发回对话即可。</p>
+
+    <div class="chips" role="group" aria-label="视觉方向">
+      <button class="chip" type="button" data-style="mono" data-name="黑白简约" data-en="Monochrome minimal" data-spec="Noto Sans · 0px · 边框主导" aria-pressed="true"><span class="chip__num">01</span><span>黑白简约</span></button>
+      <button class="chip" type="button" data-style="swiss" data-name="瑞士网格" data-en="Swiss / neo-Swiss" data-spec="Noto Sans · 0px · 网格" aria-pressed="false"><span class="chip__num">02</span><span>瑞士网格</span></button>
+      <button class="chip" type="button" data-style="editorial" data-name="编辑杂志" data-en="Editorial" data-spec="Noto Serif · 0px · 细分隔线" aria-pressed="false"><span class="chip__num">03</span><span>编辑杂志</span></button>
+      <button class="chip" type="button" data-style="luxury" data-name="静奢质感" data-en="Quiet luxury" data-spec="Noto Serif · 2px · 发丝线" aria-pressed="false"><span class="chip__num">04</span><span>静奢质感</span></button>
+      <button class="chip" type="button" data-style="brand" data-name="单品牌色" data-en="Single brand voltage" data-spec="Noto Sans · 12px · 软阴影" aria-pressed="false"><span class="chip__num">05</span><span>单品牌色</span></button>
+      <button class="chip" type="button" data-style="semantic" data-name="语义多彩" data-en="Semantic multi-color" data-spec="Noto Sans · 16px · 语义色" aria-pressed="false"><span class="chip__num">06</span><span>语义多彩</span></button>
+      <button class="chip" type="button" data-style="dopamine" data-name="糖果多巴胺" data-en="Dopamine / Y2K" data-spec="Noto Sans · 18px · 贴纸" aria-pressed="false"><span class="chip__num">07</span><span>糖果多巴胺</span></button>
+      <button class="chip" type="button" data-style="brutal" data-name="新粗野" data-en="Neubrutalism" data-spec="Noto Sans · 0px · 硬投影" aria-pressed="false"><span class="chip__num">08</span><span>新粗野</span></button>
+      <button class="chip" type="button" data-style="bento" data-name="便当格" data-en="Bento" data-spec="Noto Sans · 16px · 瓷砖" aria-pressed="false"><span class="chip__num">09</span><span>便当格</span></button>
+      <button class="chip" type="button" data-style="glass" data-name="玻璃拟态" data-en="Glass" data-spec="Noto Sans · 20px · 半透明层" aria-pressed="false"><span class="chip__num">10</span><span>玻璃拟态</span></button>
+      <button class="chip" type="button" data-style="dark" data-name="暗色仪表盘" data-en="Dark instrument panel" data-spec="Noto Sans · 6px · 刻度" aria-pressed="false"><span class="chip__num">11</span><span>暗色仪表盘</span></button>
+      <button class="chip" type="button" data-style="riso" data-name="复古印刷" data-en="Retro print / riso" data-spec="Noto Serif · 0px · 半调网点" aria-pressed="false"><span class="chip__num">12</span><span>复古印刷</span></button>
+      <button class="chip chip--custom" type="button" id="customBtn" aria-expanded="false" aria-controls="customNote"><span>＋ 自定义</span></button>
+    </div>
+
+    <div class="custom" id="customNote" hidden>
+      <p><strong>描述你的风格、贴一个参考站，或给品牌规范。</strong>技能会把它提炼成三条硬约束再开工，而不是照着参考站换一层皮。</p>
+      <p>① 底色与墨色的温度；② 强调色的数量与职责；③ 字体声音与几何（圆角、边框、深度）。例：暖白纸感、单一墨绿、衬线标题、直角卡片，不要渐变。</p>
+    </div>
+
+    <figure class="specimen" data-style="mono" id="specimen">
+      <div class="specimen__bar">
+        <span class="specimen__index" id="specIndex">01</span>
+        <span class="specimen__name"><span class="specimen__cn" id="specCn">黑白简约</span><span class="specimen__en" id="specEn">Monochrome minimal</span></span>
+        <span class="specimen__spec" id="specSpec">Noto Sans · 0px · 边框主导</span>
+      </div>
+
+      <div class="specimen__canvas">
+        <div class="demo">
+          <div class="demo__lead">
+            <h3>河谷书店</h3>
+            <p>秋季书目已经上架。小说、地方志与绝版画册，按主题分成三排；找不到的书可以留一条寻书单。</p>
+            <div class="demo__form">
+              <label class="sr-only" for="q">搜书名或作者</label>
+              <input class="demo__input" id="q" type="search" placeholder="搜书名或作者" autocomplete="off">
+              <button class="demo__btn" type="button">加入书架</button>
+            </div>
+            <div class="demo__meta"><span>营业至 21:00</span><span>满 99 包邮</span></div>
+          </div>
+
+          <ul class="demo__list">
+            <li class="demo__item">
+              <span class="demo__cover" aria-hidden="true"></span>
+              <span class="demo__book"><span class="demo__title">山茶文具店</span><span class="demo__author">小川糸 · 小说</span></span>
+              <span class="demo__price">¥42</span>
+            </li>
+            <li class="demo__item">
+              <span class="demo__cover" aria-hidden="true"></span>
+              <span class="demo__book"><span class="demo__title">地方志·水系卷</span><span class="demo__author">编委会 · 地方志</span></span>
+              <span class="demo__price">¥128</span>
+            </li>
+            <li class="demo__item">
+              <span class="demo__cover" aria-hidden="true"></span>
+              <span class="demo__book"><span class="demo__title">绝版画册 1978</span><span class="demo__author">河谷美术馆 · 画册</span></span>
+              <span class="demo__price">¥260</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <figcaption class="specimen__foot">
+        <span class="swatches" aria-hidden="true">
+          <span class="swatch" data-swatch="ground"></span>
+          <span class="swatch" data-swatch="surface"></span>
+          <span class="swatch" data-swatch="ink"></span>
+          <span class="swatch" data-swatch="accent"></span>
+          <span class="swatch" data-swatch="muted"></span>
+        </span>
+        <span class="specimen__note" id="specNote">示例内容，仅用于比较风格 · #F6F3EC / #16150F / #16150F / 0px</span>
+      </figcaption>
+    </figure>
+    <p class="sr-only" role="status" id="specStatus"></p>
+  </section>
+
+  <section class="section wrap" id="evidence">
+    <div class="section__head">
+      <h2>这些默认值有出处</h2>
+      <span class="section__count">100 篇 · 30 条</span>
+    </div>
+    <p class="section__note">论文支持默认值，不替代产品测试。每条都标了证据等级，摘要级结论不写成绝对定律。</p>
+
+    <div class="stats">
+      <div class="stat"><span class="stat__n">100<small>篇</small></span><span class="stat__label">UI 设计论文语料</span></div>
+      <div class="stat"><span class="stat__n">30<small>条</small></span><span class="stat__label">跨论文默认值</span></div>
+      <div class="stat"><span class="stat__n">7<small>组</small></span><span class="stat__label">冲突裁决</span></div>
+      <div class="stat"><span class="stat__n">3<small>套</small></span><span class="stat__label">平台技能</span></div>
+    </div>
+
+    <div class="evidence__table">
+      <div class="evidence__row"><span class="evidence__key">首屏</span><p class="evidence__val"><strong>约 500ms</strong> 完成第一印象；复杂度与色彩丰富度解释约一半的吸引力评分。</p><span class="evidence__cite">004 / 010</span></div>
+      <div class="evidence__row"><span class="evidence__key">正文</span><p class="evidence__val">UI 正文 <strong>16px</strong> 是底线；长文从 <strong>18px</strong> 起，行宽 60–75ch。</p><span class="evidence__cite">099 / 024</span></div>
+      <div class="evidence__row"><span class="evidence__key">对比</span><p class="evidence__val">正文 <strong>4.5:1</strong>；明度差约 <strong>27 CIELAB</strong> 作为二次检查。</p><span class="evidence__cite">027 / 029</span></div>
+      <div class="evidence__row"><span class="evidence__key">命中区</span><p class="evidence__val"><strong>44px</strong> 工艺底线；WCAG 2.2 的底线是 24px，拇指高频目标约 9mm。</p><span class="evidence__cite">047</span></div>
+      <div class="evidence__row"><span class="evidence__key">动效</span><p class="evidence__val">常规过渡 <strong>300ms 以内</strong>；加载要有意义，并尊重 reduced motion。</p><span class="evidence__cite">035 / 038</span></div>
+      <div class="evidence__row"><span class="evidence__key">合规</span><p class="evidence__val">WCAG 合规只能解释真实障碍的 <strong>27–49%</strong>；合规是底线，不是结论。</p><span class="evidence__cite">058</span></div>
+    </div>
+    <p class="evidence__foot">题录、逐篇笔记与跨论文综合在仓库的 <span class="mono">research/</span> 目录；PDF 与全文抽取不随仓库分发。</p>
+  </section>
+
+  <section class="section wrap" id="install">
+    <div class="section__head">
+      <h2>安装是一行复制</h2>
+      <span class="section__count">纯 Markdown · MIT</span>
+    </div>
+
+    <div class="install__grid">
+      <div class="steps">
+        <div class="step"><span class="step__n">01</span><div><h3>选平台</h3><p>界面跑在哪里：网页、iOS，还是 Android。只加载对应的一套。</p></div></div>
+        <div class="step"><span class="step__n">02</span><div><h3>回答一次风格</h3><p>十二个编号方向 + 自定义；不锁死就不动手，锁死就不再问。</p></div></div>
+        <div class="step"><span class="step__n">03</span><div><h3>按契约交付</h3><p>token、状态、评审结论都写在项目里；未验证的部分明确标注。</p></div></div>
+      </div>
+
+      <div>
+        <div class="code">
+          <div class="code__bar"><span>PowerShell · DSH</span><button class="copy" type="button" id="copyBtn" data-state="idle">复制</button></div>
+          <pre id="installCode"><span class="c"># 复制三套技能到 DSH</span>
+$dst = "$env:USERPROFILE\.dsh\skills"
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item ".\web-design", ".\ios-app-design", ".\android-app-design" ``
+  -Destination $dst -Recurse -Force</pre>
+        </div>
+        <p class="install__note">Claude Code / Codex / Cursor 用各自的 skills 目录，替换目标路径即可。没有构建步骤，没有运行时依赖。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <span class="foot__name">界面设计技能包</span>
+      <span class="foot__meta">v1.3.2 · Sampler Edition · 2026-12-13</span>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/Transreal-eyes/interface-design-skills" target="_blank" rel="noreferrer">GitHub 仓库</a>
+      <a href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/QUALITY.md" target="_blank" rel="noreferrer">一致性记录</a>
+      <a href="https://github.com/Transreal-eyes/interface-design-skills/blob/main/EVIDENCE.md" target="_blank" rel="noreferrer">论文综合</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var specimen = document.getElementById('specimen');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-style]'));
+  var idxEl = document.getElementById('specIndex');
+  var cnEl = document.getElementById('specCn');
+  var enEl = document.getElementById('specEn');
+  var specEl = document.getElementById('specSpec');
+  var noteEl = document.getElementById('specNote');
+  var statusEl = document.getElementById('specStatus');
+  var swatches = Array.prototype.slice.call(document.querySelectorAll('[data-swatch]'));
+
+  function cssVar(name){
+    return getComputedStyle(specimen).getPropertyValue(name).trim();
+  }
+
+  function paintFoot(){
+    swatches.forEach(function(sw){
+      var key = sw.getAttribute('data-swatch');
+      sw.style.background = cssVar('--s-' + key);
+    });
+    var radius = cssVar('--s-radius');
+    noteEl.textContent = '示例内容，仅用于比较风格 · ' +
+      cssVar('--s-ground') + ' / ' + cssVar('--s-ink') + ' / ' +
+      cssVar('--s-accent') + ' / ' + (radius || '0px');
+  }
+
+  function select(chip, announce){
+    var style = chip.getAttribute('data-style');
+    specimen.setAttribute('data-style', style);
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+    idxEl.textContent = chip.querySelector('.chip__num').textContent;
+    cnEl.textContent = chip.getAttribute('data-name');
+    enEl.textContent = chip.getAttribute('data-en');
+    specEl.textContent = chip.getAttribute('data-spec');
+    paintFoot();
+    if (announce) {
+      statusEl.textContent = '已切换到 ' + idxEl.textContent + ' ' + chip.getAttribute('data-name');
+    }
+    try { localStorage.setItem('spec-style', style); } catch(e){}
+  }
+
+  chips.forEach(function(chip, i){
+    chip.addEventListener('click', function(){ select(chip, true); });
+    chip.addEventListener('keydown', function(e){
+      var next = null;
+      if (e.key === 'ArrowRight') next = chips[(i + 1) % chips.length];
+      if (e.key === 'ArrowLeft') next = chips[(i - 1 + chips.length) % chips.length];
+      if (e.key === 'Home') next = chips[0];
+      if (e.key === 'End') next = chips[chips.length - 1];
+      if (next) { e.preventDefault(); next.focus(); select(next, true); }
+    });
+  });
+
+  // 自定义说明
+  var customBtn = document.getElementById('customBtn');
+  var customNote = document.getElementById('customNote');
+  customBtn.addEventListener('click', function(){
+    var open = customBtn.getAttribute('aria-expanded') === 'true';
+    customBtn.setAttribute('aria-expanded', String(!open));
+    customNote.hidden = open;
+  });
+
+  // 复制安装命令
+  var copyBtn = document.getElementById('copyBtn');
+  var codeEl = document.getElementById('installCode');
+  copyBtn.addEventListener('click', function(){
+    var text = codeEl.textContent;
+    var done = function(){
+      copyBtn.textContent = '已复制';
+      copyBtn.setAttribute('data-state', 'done');
+      setTimeout(function(){
+        copyBtn.textContent = '复制';
+        copyBtn.setAttribute('data-state', 'idle');
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 恢复上次选择
+  try {
+    var saved = localStorage.getItem('spec-style');
+    var target = saved && document.querySelector('.chip[data-style="' + saved + '"]');
+    if (target) select(target, false);
+  } catch(e){}
+  paintFoot();
+})();
+</script>
+</body>
+</html>

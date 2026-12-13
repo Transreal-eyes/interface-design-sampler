@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>界面设计技能包 · 十二种风格，一个契约</title>
+<meta name="description" content="三套平台专属的界面设计技能（Web / iOS / Android），先用十二个命名方向选定视觉，再写第一行 CSS。附可点击的风格样本页。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F3EC'/%3E%3Cpath d='M6 26 26 6v20z' fill='%2316150F'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --paper:#F6F3EC; --paper-2:#FBF9F3; --ink:#16150F; --muted:#5F5B50;
+    --rule:#D8D3C7; --accent:#B23A25; --accent-ink:#FFF8F4;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+    --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);
+       font-feature-settings:"kern" 1;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--rule);background:var(--paper)}
+  .bar{display:flex;align-items:center;gap:16px;min-height:64px}
+  .mark{width:22px;height:22px;flex:none;display:block}
+  .brand{font-weight:600;letter-spacing:.01em}
+  .ver{font:12px/1 var(--mono);color:var(--muted);padding:3px 6px;border:1px solid var(--rule);border-radius:3px}
+  nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav a{font-size:14px;text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:3px}
+  nav a:hover{color:var(--ink);background:var(--paper-2)}
+  nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  main{padding:72px 0 40px}
+  .kickerless h1{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;
+       font-size:clamp(34px,5.4vw,60px);line-height:1.12;margin:0 0 24px;max-width:20ch}
+  .lede{font-size:17px;color:var(--muted);max-width:56ch;margin:0 0 32px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+       min-height:44px;padding:0 20px;border-radius:4px;text-decoration:none;
+       font-size:15px;font-weight:500;border:1px solid var(--ink)}
+  .btn-primary{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--paper-2)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .facts{display:flex;gap:20px;flex-wrap:wrap;font:12px/1.4 var(--mono);color:var(--muted);
+       border-top:1px solid var(--rule);padding-top:14px;margin-top:8px}
+  .shot{margin:40px 0 0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper-2)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--rule)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;
+       padding:44px 0;border-top:1px solid var(--rule)}
+  .row h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,30px);
+       line-height:1.25;margin:0 0 12px}
+  .row p{margin:0 0 14px;color:var(--muted);max-width:46ch}
+  .row p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font:12px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  td code{font:13px/1.4 var(--mono);background:rgba(0,0,0,.045);padding:2px 5px;border-radius:3px}
+  .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+  .styles li{border:1px solid var(--rule);border-radius:4px;padding:12px 14px;background:var(--paper-2)}
+  .styles b{display:block;font:12px/1 var(--mono);color:var(--muted);margin-bottom:6px}
+  .styles span{font-weight:600;display:block}
+  .styles em{font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:4px}
+  footer{border-top:1px solid var(--rule);padding:28px 0 56px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--ink)}
+  @media (max-width:720px){
+    main{padding:48px 0 24px}
+    .row{grid-template-columns:1fr;gap:20px;padding:32px 0}
+    nav{gap:0}
+    nav a{padding:10px 8px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 28 4v24z" fill="currentColor"/></svg>
+    <span class="brand">界面设计技能包</span>
+    <span class="ver">v1.3.3</span>
+    <nav aria-label="页面导航">
+      <a href="web-design/style-reference.html">样本页</a>
+      <a href="README.md">说明</a>
+      <a href="https://github.com/Transreal-eyes/interface-design-sampler">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap kickerless">
+    <h1>十二种风格，一个契约。</h1>
+    <p class="lede">这套技能在写第一行 CSS 之前，先让你把<strong>视觉方向</strong>定下来：十二个命名方向，每个都带 token、适用边界和证据。选一次，整站执行——不是每屏换一种心情。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="web-design/style-reference.html">打开风格样本页</a>
+      <a class="btn btn-ghost" href="README.md">读安装与说明</a>
+    </div>
+    <div class="facts">
+      <span>3 套技能</span><span>46 份 Markdown</span><span>43 份参考</span><span>100 篇论文</span><span>MIT</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <figure class="shot">
+      <img src="web-design/preview-top.png" width="1440" height="900" alt="样本页首屏：标题「先选风格，再写第一行 CSS。」与十二个方向色卡。" loading="lazy" />
+      <figcaption>样本页首屏。点编号或按方向键切换，十二个方向共用同一份内容，只换 token。</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap">
+    <div class="row">
+      <div>
+        <h2>为什么先问风格</h2>
+        <p>没有方向的页面会被默认值填满：安全的中性色、随手挑的圆角、到处都在用的卡片。风格不是装饰层，它决定字号、留白、深度语言和动效预算。</p>
+        <p>所以技能只问一次、给编号、给建议，然后把答案写进 brief。之后的每个决策都从这个答案推导。</p>
+      </div>
+      <div>
+        <h2>十二个方向</h2>
+        <ul class="styles">
+          <li><b>01</b><span>黑白简约</span><em>纸白墨黑，靠字号与留白立骨架</em></li>
+          <li><b>02</b><span>瑞士网格</span><em>12 栏、grotesk、非对称跨栏</em></li>
+          <li><b>03</b><span>编辑杂志</span><em>大号衬线标题压住版面</em></li>
+          <li><b>04</b><span>静奢质感</span><em>象牙底、发丝线、低圆角</em></li>
+          <li><b>05</b><span>单品牌色</span><em>中性九成，一个色只干一件事</em></li>
+          <li><b>06</b><span>语义多彩</span><em>颜色固定含义，色即信息</em></li>
+          <li><b>07</b><span>糖果多巴胺</span><em>高饱和平色贴纸、硬边、颗粒</em></li>
+          <li><b>08</b><span>新粗野</span><em>黑边、硬投影、零圆角</em></li>
+          <li><b>09</b><span>便当格</span><em>四栏网格，一格一件事</em></li>
+          <li><b>10</b><span>玻璃拟态</span><em>半透明功能层压在真实内容上</em></li>
+          <li><b>11</b><span>暗色仪表盘</span><em>近黑底、信号色、刻度感</em></li>
+          <li><b>12</b><span>复古印刷</span><em>专色、半调网点、套印错位</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>三套技能，按运行的地方分</h2>
+        <p>Web、iOS、Android 的平台契约不同：命中区、导航、返回、深度、缩放。合并成一个技能会让规则互相污染。</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>界面跑在哪里</th><th>技能</th><th>命中区</th></tr></thead>
+          <tbody>
+            <tr><td>网站、后台、PWA、移动 Web</td><td><code>web-design</code></td><td>44px</td></tr>
+            <tr><td>iPhone / iPad 原生</td><td><code>ios-app-design</code></td><td>44pt</td></tr>
+            <tr><td>Android 原生</td><td><code>android-app-design</code></td><td>48dp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h2>安装是一行复制</h2>
+        <p>没有构建步骤、没有运行时。把三个目录放进你的 agent 技能目录即可。</p>
+      </div>
+      <div>
+        <table>
+          <tbody>
+            <tr><td><code>~/.dsh/skills</code></td><td>DSH</td></tr>
+            <tr><td><code>~/.claude/skills</code></td><td>Claude Code / Codex / Cursor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>界面设计技能包 v1.3.3 · Sampler Edition</span>
+    <span>MIT</span>
+    <a href="https://github.com/Transreal-eyes/interface-design-sampler">GitHub 仓库</a>
+    <a href="web-design/style-reference.html">风格样本页</a>
+  </div>
+</footer>
+</body>
+</html>
