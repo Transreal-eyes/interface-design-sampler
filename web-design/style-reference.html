@@ -622,7 +622,7 @@ html{scroll-behavior:smooth}
     <a class="brand" href="#top" aria-label="界面设计技能包，回到顶部">
       <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__name">界面设计技能包</span>
-      <span class="brand__ver">v1.3.3</span>
+      <span class="brand__ver">v1.4.0</span>
     </a>
     <nav class="nav__links" aria-label="页面导航">
       <a class="nav__link" href="#routing"><span>路由</span></a>
@@ -650,7 +650,7 @@ html{scroll-behavior:smooth}
           <a class="btn btn--ghost" href="#install">安装技能</a>
         </div>
         <div class="hero__meta">
-          <span>v1.3.3</span><span>46 个 Markdown</span><span>43 份参考</span><span>100 篇论文</span>
+          <span>v1.4.0</span><span>65 个 Markdown</span><span>55 份参考</span><span>100 篇论文</span>
         </div>
       </div>
 
@@ -673,10 +673,10 @@ html{scroll-behavior:smooth}
 
   <section class="section wrap" id="routing">
     <div class="section__head">
-      <h2>三套技能，按运行的地方分</h2>
-      <span class="section__count">Web / iOS / Android</span>
+      <h2>四套技能：三套管屏内，一套管门牌</h2>
+      <span class="section__count">Web / iOS / Android / Identity</span>
     </div>
-    <p class="section__note">平台契约不同，合并成一个技能会让规则互相污染。选技能看界面最终跑在哪里，不看产品行业，也不看风格。</p>
+    <p class="section__note">平台契约不同，合并成一个技能会让规则互相污染。选技能看界面最终跑在哪里，不看产品行业，也不看风格。应用的名字与图标另算一套：它管的是界面外面那一层。</p>
 
     <div class="route">
       <div class="route__row">
@@ -710,6 +710,17 @@ html{scroll-behavior:smooth}
           <div><dt>导航</dt><dd>Bar → rail</dd></div>
         </dl>
         <span class="route__skill">android-app-design</span>
+      </div>
+
+      <div class="route__row">
+        <div class="route__id"><span class="route__cn">名字与图标</span><span class="route__en">Identity</span></div>
+        <p class="route__where"><span>起名、App 图标、favicon、商店门面；一份标记，按平台各自打包。</span></p>
+        <dl class="route__specs">
+          <div><dt>最小细节</dt><dd>1/48</dd></div>
+          <div><dt>缩放</dt><dd>16px 阶梯</dd></div>
+          <div><dt>交付</dt><dd>分层 + 打包</dd></div>
+        </dl>
+        <span class="route__skill">app-identity</span>
       </div>
     </div>
   </section>
@@ -807,7 +818,7 @@ html{scroll-behavior:smooth}
       <div class="stat"><span class="stat__n">100<small>篇</small></span><span class="stat__label">UI 设计论文语料</span></div>
       <div class="stat"><span class="stat__n">30<small>条</small></span><span class="stat__label">跨论文默认值</span></div>
       <div class="stat"><span class="stat__n">7<small>组</small></span><span class="stat__label">冲突裁决</span></div>
-      <div class="stat"><span class="stat__n">3<small>套</small></span><span class="stat__label">平台技能</span></div>
+      <div class="stat"><span class="stat__n">4<small>套</small></span><span class="stat__label">技能（3 平台 + 1 身份）</span></div>
     </div>
 
     <div class="evidence__table">
@@ -829,7 +840,7 @@ html{scroll-behavior:smooth}
 
     <div class="install__grid">
       <div class="steps">
-        <div class="step"><span class="step__n">01</span><div><h3>选平台</h3><p>界面跑在哪里：网页、iOS，还是 Android。只加载对应的一套。</p></div></div>
+        <div class="step"><span class="step__n">01</span><div><h3>选平台</h3><p>界面跑在哪里：网页、iOS，还是 Android。只加载对应的一套；名字与图标走 app-identity。</p></div></div>
         <div class="step"><span class="step__n">02</span><div><h3>回答一次风格</h3><p>十二个编号方向 + 自定义；不锁死就不动手，锁死就不再问。</p></div></div>
         <div class="step"><span class="step__n">03</span><div><h3>按契约交付</h3><p>token、状态、评审结论都写在项目里；未验证的部分明确标注。</p></div></div>
       </div>
@@ -837,10 +848,10 @@ html{scroll-behavior:smooth}
       <div>
         <div class="code">
           <div class="code__bar"><span>PowerShell · DSH</span><button class="copy" type="button" id="copyBtn" data-state="idle">复制</button></div>
-          <pre id="installCode"><span class="c"># 复制三套技能到 DSH</span>
+          <pre id="installCode"><span class="c"># 复制四套技能到 DSH</span>
 $dst = "$env:USERPROFILE\.dsh\skills"
 New-Item -ItemType Directory -Force $dst | Out-Null
-Copy-Item ".\web-design", ".\ios-app-design", ".\android-app-design" ``
+Copy-Item ".\web-design", ".\ios-app-design", ".\android-app-design", ".\app-identity" ``
   -Destination $dst -Recurse -Force</pre>
         </div>
         <p class="install__note">Claude Code / Codex / Cursor 用各自的 skills 目录，替换目标路径即可。没有构建步骤，没有运行时依赖。</p>
@@ -853,7 +864,7 @@ Copy-Item ".\web-design", ".\ios-app-design", ".\android-app-design" ``
   <div class="wrap foot__grid">
     <div class="foot__brand">
       <span class="foot__name">界面设计技能包</span>
-      <span class="foot__meta">v1.3.3 · Hosted Edition · 2026-12-13</span>
+      <span class="foot__meta">v1.4.0 · Identity Edition · 2026-12-14</span>
     </div>
     <div class="foot__links">
       <a href="https://github.com/Transreal-eyes/interface-design-sampler" target="_blank" rel="noreferrer">页面仓库</a>
